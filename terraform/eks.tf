@@ -3,7 +3,7 @@ module "eks" {
   source  = "terraform-aws-modules/eks/aws"
   version = "21.29.0"
 
-  name = "${local.cluster_name}-eks"
+  name               = "${local.cluster_name}-eks"
   kubernetes_version = "1.35"
 
   endpoint_public_access       = true
@@ -21,6 +21,8 @@ module "eks" {
       min_size     = 1
       max_size     = 2
       desired_size = 2
+
+      use_latest_ami_release_version = false
     }
   }
 
