@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CloudPulse | Deployment Status</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="top"><span class="mark">◈</span><span>CloudPulse <small>DEVOPS LAB</small></span></header>
+    <section class="intro"><div class="eyebrow">SERVICE OVERVIEW</div><h1>Deployment status<span class="accent">.</span></h1><p>A lightweight web app built to practice shipping reliable infrastructure on AWS EKS.</p></section>
+    <div class="grid">
+      <section class="panel hero"><div class="panel-label">APPLICATION HEALTH</div><div class="status"><span class="dot" id="dot"></span><span id="health">Checking…</span></div><p id="message">Connecting to the application API</p><button id="refresh" type="button">↻ Refresh status</button></section>
+      <section class="panel"><div class="panel-label">ENVIRONMENT</div><strong id="environment">—</strong><p>Current deployment environment</p></section>
+      <section class="panel"><div class="panel-label">RELEASE VERSION</div><strong id="version">—</strong><p>Application build version</p></section>
+      <section class="panel wide"><div class="panel-label">LAST CHECKED (UTC)</div><strong class="time" id="timestamp">—</strong><p>Health and status endpoints can be used by Kubernetes probes and monitoring tools.</p></section>
+    </div>
+    <footer>CloudPulse · AWS EKS portfolio project · <a href="/health" target="_blank" rel="noopener">/health</a> · <a href="/ready" target="_blank" rel="noopener">/ready</a> · <a href="/api/status" target="_blank" rel="noopener">/api/status</a></footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
