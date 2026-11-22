@@ -30,3 +30,7 @@ crash.log
 .DS_Store
 .history/
 .git-backup/
+
+# Terraform plan files
+**/tfplan
+**/*.tfplan

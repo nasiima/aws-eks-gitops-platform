@@ -1,0 +1,2 @@
+git add .github/workflows/deploy-infra.yml
+git commit -m "Add deploy-infra workflow"
