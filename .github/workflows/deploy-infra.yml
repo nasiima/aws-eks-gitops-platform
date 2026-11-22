@@ -33,3 +33,25 @@ jobs:
 
       - name: Terraform Validate
         run: terraform validate
+
+  tflint:
+    name: TFLint
+    runs-on: ubuntu-latest
+      
+    defaults:
+      run:
+        working-directory: ./terraform
+      
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Setup TFLint
+      uses: terraform-linters/setup-tflint@v4
+      
+    - name: Initialize TFLint
+      run: tflint --init
+      
+    - name: Run TFLint
+      run: tflint
+        
