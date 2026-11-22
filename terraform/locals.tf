@@ -1,6 +1,6 @@
 
 locals {
-  region       = "eu-west-1"
+  region       = "eu-north-1"
   cluster_name = "aws-eks-gitops-platform"
 
   tags = {
