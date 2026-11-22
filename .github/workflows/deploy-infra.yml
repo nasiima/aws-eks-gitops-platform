@@ -54,4 +54,19 @@ jobs:
       
     - name: Run TFLint
       run: tflint
-        
+ 
+  checkov:
+    name: Checkov Security Scan
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Run Checkov scan
+      uses: bridgecrewio/checkov-action@v12
+      with:
+        directory: terraform/
+        framework: terraform
+        soft_fail: true
+    
