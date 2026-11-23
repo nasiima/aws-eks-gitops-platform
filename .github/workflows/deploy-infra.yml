@@ -35,6 +35,11 @@ jobs:
       - name: Terraform Validate
         run: terraform validate
 
+      - name: Terraform Plan
+        env:
+          TF_VAR_admin_cidr: ${{ vars.ADMIN_CIDR }}
+        run: terraform plan -no-color
+
   tflint:
     name: TFLint
     runs-on: ubuntu-latest
