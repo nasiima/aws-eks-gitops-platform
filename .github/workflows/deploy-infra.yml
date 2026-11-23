@@ -84,4 +84,10 @@ jobs:
         
     - name: Verify AWS identity
       run: aws sts get-caller-identity
-        
+    
+    - name: Verify Terraform state access
+      run: |
+        aws s3api list-objects-v2 \
+          --bucket eks-gitops-tfstate-625867802088 \
+          --prefix new-eks-platform/dev/ \
+          --max-items 5
