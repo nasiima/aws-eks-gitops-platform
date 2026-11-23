@@ -29,3 +29,34 @@ resource "aws_iam_role" "github_actions_role" {
 
   tags = local.tags
 }
+
+
+resource "aws_iam_role_policy" "s3_backend" {
+  name = "terraform-s3-backend"
+  role = aws_iam_role.github_actions_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:ListBucket"
+        ]
+        Resource = "arn:aws:s3:::eks-gitops-tfstate-625867802088"
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:GetObject",
+          "s3:PutObject",
+          "s3:DeleteObject"
+        ]
+        Resource = [
+          "arn:aws:s3:::eks-gitops-tfstate-625867802088/new-eks-platform/dev/terraform.tfstate",
+          "arn:aws:s3:::eks-gitops-tfstate-625867802088/new-eks-platform/dev/terraform.tfstate.tflock"
+        ]
+      }
+    ]
+  })
+}
