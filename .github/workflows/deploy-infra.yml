@@ -3,6 +3,11 @@ name: Deploy Infrastructure
 
 on:
   workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "apply" to deploy AWS infrastructure'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -123,19 +128,63 @@ jobs:
         env:
           TF_VAR_admin_cidr: ${{ vars.ADMIN_CIDR }}
         run: terraform plan -no-color
-   
-  deploy-auth:
-    name: Test Deployment Role
+
+  terraform-apply:
+    name: Terraform Apply
     runs-on: ubuntu-latest
+    needs: [terraform-plan]
     environment: dev
 
+    if: ${{ github.ref == 'refs/heads/main' && inputs.confirm == 'apply' }}
+
+    defaults:
+      run:
+        working-directory: ./terraform
+
+    env:
+      TF_VAR_admin_cidr: ${{ vars.ADMIN_CIDR }}
+      AWS_REGION: eu-north-1
+      CLUSTER_NAME: aws-eks-gitops-platform-eks
+
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.12.2"
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: eu-north-1
+          role-session-name: github-actions-apply
+          aws-region: ${{ env.AWS_REGION }}
 
-      - name: Verify deployment role
-        run: aws sts get-caller-identity
+      - name: Terraform Init
+        run: terraform init -input=false
 
+      - name: Terraform Plan
+        run: terraform plan -input=false -out=tfplan
+
+      - name: Verify planned changes
+        run: |
+          terraform show -json tfplan | jq -e '
+            all(.resource_changes[];
+              (.change.actions == ["no-op"]) or
+              (
+                (.address | startswith("module.eks.")) or
+                (.address | startswith("module.vpc."))
+              )
+            )
+          '
+
+      - name: Terraform Apply
+        run: terraform apply -input=false tfplan
+
+      - name: Wait for EKS Cluster
+        run: |
+          aws eks wait cluster-active \
+            --name "$CLUSTER_NAME" \
+            --region "$AWS_REGION"
