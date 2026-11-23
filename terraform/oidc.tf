@@ -180,7 +180,7 @@ resource "aws_iam_role_policy" "deploy_eks_iam" {
         ]
 
         Resource = [
-          "arn:aws:iam::625867802088:policy/aws-eks-gitops-platform-eks-cluster-ClusterEncryption"
+          "arn:aws:iam::625867802088:policy/aws-eks-gitops-platform-eks-cluster-ClusterEncryption*"
         ]
       },
       {
