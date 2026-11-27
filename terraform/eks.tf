@@ -23,6 +23,10 @@ module "eks" {
       desired_size = 2
 
       use_latest_ami_release_version = false
+
+      iam_role_additional_policies = {
+        SSM = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      }
     }
   }
 
