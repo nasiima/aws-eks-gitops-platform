@@ -11,15 +11,15 @@ module "eks" {
   endpoint_public_access_cidrs = [var.admin_cidr]
 
   enable_cluster_creator_admin_permissions = true
- 
+
   addons = {
-  "vpc-cni" = {
-    before_compute = true
-  }
+    "vpc-cni" = {
+      before_compute = true
+    }
 
-  "kube-proxy" = {}
+    "kube-proxy" = {}
 
-  "coredns" = {}
+    "coredns" = {}
   }
   vpc_id     = module.vpc.vpc_id
   subnet_ids = module.vpc.private_subnets
