@@ -1,0 +1,10 @@
+clusterName: aws-eks-gitops-platform-eks
+replicaCount: 2
+
+serviceAccount:
+  create: true
+  name: aws-load-balancer-controller
+
+region: eu-north-1
+
+vpcId: vpc-01633d409279ce8b2
