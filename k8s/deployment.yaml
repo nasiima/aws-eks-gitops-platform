@@ -1,0 +1,48 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eks-gitops-app
+  labels:
+    app: eks-gitops-app
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: eks-gitops-app
+
+  template:
+    metadata:
+      labels:
+        app: eks-gitops-app
+
+    spec:
+      containers:
+        - name: flask-app
+          image: 625867802088.dkr.ecr.eu-north-1.amazonaws.com/eks-gitops-app:v1
+
+          ports:
+            - containerPort: 8080
+
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
