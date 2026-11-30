@@ -17,6 +17,7 @@ jobs:
   terraform-check:
     name: Terraform Checks
     runs-on: ubuntu-latest
+    environment: dev
 
     defaults:
       run:
@@ -85,6 +86,7 @@ jobs:
       uses: aws-actions/configure-aws-credentials@v4
       with:
              role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+             role-session-name: github-actions-plan
              aws-region: eu-north-1
         
     - name: Verify AWS identity
