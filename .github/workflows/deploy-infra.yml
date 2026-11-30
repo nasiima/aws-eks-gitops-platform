@@ -86,9 +86,9 @@ jobs:
       uses: aws-actions/configure-aws-credentials@v4
       with:
              role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-             role-session-name: github-actions-plan
+             role-session-name: github-actions-auth-check
              aws-region: eu-north-1
-        
+         
     - name: Verify AWS identity
       run: aws sts get-caller-identity
     
@@ -108,7 +108,7 @@ jobs:
     defaults:
       run:
         working-directory: ./terraform
-
+    
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -121,8 +121,12 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: github-actions-plan
           aws-region: eu-north-1
+
+      - name: Verify Terraform AWS identity
+        run: aws sts get-caller-identity
 
       - name: Terraform Init
         run: terraform init
@@ -160,7 +164,7 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: "1.12.2"
+          terraform_version: "1.17.1"
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -173,25 +177,39 @@ jobs:
         run: terraform init -input=false
 
       - name: Terraform Plan
-        run: terraform plan -input=false -out=tfplan
-
+        run: terraform plan -input=false -out=tfplan       
+      
       - name: Verify planned changes
         run: |
           terraform show -json tfplan | jq -e '
-            all(.resource_changes[];
-              (.change.actions == ["no-op"]) or
-              (
-                .change.actions == ["create"] and
-                (
-                  .address == "aws_iam_policy.load_balancer_controller" or
-                  .address == "aws_iam_role.load_balancer_controller" or
-                  .address == "aws_iam_role_policy_attachment.load_balancer_controller" or
-                  .address == "aws_eks_pod_identity_association.load_balancer_controller" or
-                  .address == "module.eks.aws_eks_addon.this[\"eks-pod-identity-agent\"]"
+            [
+              .resource_changes[]
+              | select(
+                  (
+                    .change.actions == ["no-op"] or
+                    (
+                      .change.actions == ["create"] and
+                      (
+                        .address == "aws_iam_policy.load_balancer_controller" or
+                        .address == "aws_iam_role.load_balancer_controller" or
+                        .address == "aws_iam_role_policy_attachment.load_balancer_controller" or
+                        .address == "aws_eks_pod_identity_association.load_balancer_controller" or
+                        .address == "module.eks.aws_eks_addon.this[\"eks-pod-identity-agent\"]"
+                      )
+                    )
+                  ) | not
                 )
-              )
-            )
+              | {
+                  address: .address,
+                  actions: .change.actions
+                }
+            ] as $unexpected
+            | if ($unexpected | length) == 0
+              then true
+              else error("Unexpected Terraform changes: \($unexpected)")
+              end
           '
+
 
       - name: Terraform Apply
         run: terraform apply -input=false tfplan
