@@ -102,6 +102,7 @@ jobs:
   terraform-plan:
     name: Terraform Plan
     runs-on: ubuntu-latest
+    environment: dev
     needs: [terraform-check, tflint, checkov, aws-auth]
 
     defaults:
