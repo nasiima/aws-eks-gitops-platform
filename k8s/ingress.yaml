@@ -9,10 +9,15 @@ metadata:
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/healthcheck-path: /health
 
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:eu-north-1:625867802088:certificate/ce513c37-3adf-4ac4-9f03-0563fb7d47b9
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
+
 spec:
   ingressClassName: alb
   rules:
-    - http:
+    - host: app.nasiimacloud.uk
+      http:
         paths:
           - path: /
             pathType: Prefix
