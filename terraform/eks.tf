@@ -12,6 +12,21 @@ module "eks" {
 
   enable_cluster_creator_admin_permissions = true
 
+  access_entries = {
+    local_admin = {
+      principal_arn = "arn:aws:iam::625867802088:role/managed/AccountFullAccessRole"
+
+      policy_associations = {
+        admin = {
+          policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+
+          access_scope = {
+            type = "cluster"
+          }
+        }
+      }
+    }
+  }
   addons = {
     "vpc-cni" = {
       before_compute = true
