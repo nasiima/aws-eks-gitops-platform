@@ -198,8 +198,9 @@ jobs:
                         .address == "module.eks.aws_eks_addon.this[\"eks-pod-identity-agent\"]" or
                         .address == "aws_iam_policy.external_dns" or
                         .address == "aws_iam_role.external_dns" or
-                        .address == "aws_iam_role_policy_attachment.external_dns" or
-                        .address == "aws_eks_pod_identity_association.external_dns"
+                        .address == "aws_eks_pod_identity_association.external_dns" or
+                        .address == "module.eks.aws_eks_access_entry.this[\"local_admin\"]" or
+                        .address == "module.eks.aws_eks_access_policy_association.this[\"local_admin\"]"
                       )
                     )
                   ) | not
