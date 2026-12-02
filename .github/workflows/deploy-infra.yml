@@ -195,6 +195,10 @@ jobs:
                         .address == "aws_iam_role_policy_attachment.load_balancer_controller" or
                         .address == "aws_eks_pod_identity_association.load_balancer_controller" or
                         .address == "module.eks.aws_eks_addon.this[\"eks-pod-identity-agent\"]"
+                        .address == "aws_iam_policy.external_dns" or
+                        .address == "aws_iam_role.external_dns" or
+                        .address == "aws_iam_role_policy_attachment.external_dns" or
+                        .address == "aws_eks_pod_identity_association.external_dns"
                       )
                     )
                   ) | not
