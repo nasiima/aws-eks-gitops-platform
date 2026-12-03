@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: flask-app
-          image: 625867802088.dkr.ecr.eu-north-1.amazonaws.com/eks-gitops-app:v1
+          image: 625867802088.dkr.ecr.eu-north-1.amazonaws.com/eks-gitops-app:db37349
 
           ports:
             - containerPort: 8080
