@@ -1,0 +1,48 @@
+# Lightweight monitoring for AWS EKS
+
+# AWS manages these control-plane components
+kubeEtcd:
+  enabled: false
+
+kubeScheduler:
+  enabled: false
+
+kubeControllerManager:
+  enabled: false
+
+# Alerting is outside our current project scope
+alertmanager:
+  enabled: false
+
+# Prometheus metrics collection
+prometheus:
+  prometheusSpec:
+    replicas: 1
+    retention: 2d
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        cpu: "1"
+        memory: 2Gi
+
+# Grafana dashboards
+grafana:
+  enabled: true
+  service:
+    type: ClusterIP
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+# Kubernetes node and workload metrics
+nodeExporter:
+  enabled: true
+
+kubeStateMetrics:
+  enabled: true
