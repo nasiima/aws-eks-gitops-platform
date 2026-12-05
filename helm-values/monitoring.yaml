@@ -40,6 +40,14 @@ grafana:
       cpu: 500m
       memory: 512Mi
 
+  additionalDataSources:
+    - name: CloudWatch
+      type: cloudwatch
+      access: proxy
+      jsonData:
+        authType: default
+        defaultRegion: eu-north-1
+
 # Kubernetes node and workload metrics
 nodeExporter:
   enabled: true
