@@ -200,6 +200,10 @@ jobs:
                         .address == "aws_iam_role.external_dns" or
                         .address == "aws_iam_role_policy_attachment.external_dns" or
                         .address == "aws_eks_pod_identity_association.external_dns" or
+                        .address == "aws_iam_policy.grafana_cloudwatch" or
+                        .address == "aws_iam_role.grafana_cloudwatch" or
+                        .address == "aws_iam_role_policy_attachment.grafana_cloudwatch" or
+                        .address == "aws_eks_pod_identity_association.grafana_cloudwatch" or
                         .address == "module.eks.aws_eks_access_entry.this[\"local_admin\"]" or
                         .address == "module.eks.aws_eks_access_policy_association.this[\"local_admin_admin\"]"
                       )
