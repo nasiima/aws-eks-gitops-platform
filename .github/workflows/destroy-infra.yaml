@@ -82,8 +82,22 @@ jobs:
               (
                 .change.actions == ["delete"] and
                 (
-                  (.address | startswith("module.eks.")) or
-                  (.address | startswith("module.vpc."))
+                  (
+                    (.address | startswith("module.eks.")) or
+                    (.address | startswith("module.vpc.")) or
+                    .address == "aws_eks_pod_identity_association.external_dns" or
+                    .address == "aws_eks_pod_identity_association.grafana_cloudwatch" or
+                    .address == "aws_eks_pod_identity_association.load_balancer_controller" or
+                    .address == "aws_iam_policy.external_dns" or
+                    .address == "aws_iam_role.external_dns" or
+                    .address == "aws_iam_role_policy_attachment.external_dns" or
+                    .address == "aws_iam_policy.grafana_cloudwatch" or
+                    .address == "aws_iam_role.grafana_cloudwatch" or
+                    .address == "aws_iam_role_policy_attachment.grafana_cloudwatch" or
+                    .address == "aws_iam_policy.load_balancer_controller" or
+                    .address == "aws_iam_role.load_balancer_controller" or
+                    .address == "aws_iam_role_policy_attachment.load_balancer_controller"
+                  )
                 )
               )
             )
