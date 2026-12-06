@@ -1,0 +1,11 @@
+AWS EKS GitOps portfolio documentation package
+
+1. Copy README.md to your repository root (review existing README first).
+2. Copy docs/architecture.md and docs/operations.md to your repository's docs/ directory.
+3. Review the claims and paths for accuracy against your current repository and AWS environment.
+4. Commit: git add README.md docs/architecture.md docs/operations.md
+5. Commit message: docs: document AWS EKS GitOps architecture and operations
+6. Push: git push origin main
+
+The diagrams are embedded as Mermaid code blocks and render on GitHub.
+Monitoring dashboard export is stored separately in your repository at monitoring/dashboards/alb-traffic.json.
