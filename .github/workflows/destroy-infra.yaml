@@ -68,11 +68,24 @@ jobs:
         run: terraform init -input=false
 
       - name: Terraform Destroy Plan
-        run: |
-          terraform plan -destroy -input=false \
-            -target=module.eks \
-            -target=module.vpc \
-            -out=destroy.tfplan
+        run: |   
+            terraform plan -destroy -input=false \
+              -target=module.eks \
+              -target=module.vpc \
+              -target=aws_eks_pod_identity_association.external_dns \
+              -target=aws_eks_pod_identity_association.grafana_cloudwatch \
+              -target=aws_eks_pod_identity_association.load_balancer_controller \
+              -target=aws_iam_role_policy_attachment.external_dns \
+              -target=aws_iam_role_policy_attachment.grafana_cloudwatch \
+              -target=aws_iam_role_policy_attachment.load_balancer_controller \
+              -target=aws_iam_role.external_dns \
+              -target=aws_iam_role.grafana_cloudwatch \
+              -target=aws_iam_role.load_balancer_controller \
+              -target=aws_iam_policy.external_dns \
+              -target=aws_iam_policy.grafana_cloudwatch \
+              -target=aws_iam_policy.load_balancer_controller \
+              -out=destroy.tfplan
+
 
       - name: Protect GitHub authentication resources
         run: |
